@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Er. Vishnu Ramachandra — AI Engineer · 10th University Rank, VTU · IEI Seed-Funded</title>
+<meta name="description" content="Portfolio of Vishnu Ramachandra — AI Engineer working on agentic AI & operations automation. B.E. Honours (Robotics & AI), CGPA 9.11, 10th University Rank at VTU.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070c; --panel:#101019; --panel2:#151522; --line:rgba(255,255,255,.09);
+  --ink:#f4f4ef; --mut:#9d9dab; --lime:#b6ff3c; --vio:#7c5cff; --gold:#ffb52e; --gold2:#ff8a3c;
+  --r:22px; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:#0a0a0a}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+section{scroll-margin-top:96px}
+h1,h2,h3,.disp{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ambient */
+.blob{position:fixed;border-radius:50%;filter:blur(110px);opacity:.5;pointer-events:none;z-index:0}
+.blob.b1{width:520px;height:520px;background:#2b1a5e;top:-160px;left:-120px}
+.blob.b2{width:440px;height:440px;background:#14331d;bottom:-180px;right:-100px;opacity:.35}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(182,255,60,.10),transparent 65%);transform:translate(-50%,-50%);left:50%;top:40%}
+.noise{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2}
+
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1240px,calc(100% - 32px));
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:rgba(12,12,20,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 20px;transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.logo .dot{width:26px;height:26px;border-radius:8px;background:var(--lime);color:#0a0a0a;display:grid;place-items:center;font-size:.8rem;font-weight:700;transform:rotate(-6deg)}
+.navlinks{display:flex;gap:4px}
+.navlinks a{padding:8px 14px;border-radius:999px;font-size:.9rem;color:var(--mut);transition:.25s}
+.navlinks a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#0b0b0b;font-weight:600;
+  padding:10px 20px;border-radius:999px;font-size:.92rem;transition:.3s var(--ease);border:1px solid transparent}
+.btn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 12px 30px rgba(182,255,60,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);box-shadow:none;color:var(--ink)}
+@media(max-width:760px){.navlinks{display:none}}
+
+/* hero */
+.hero{padding:168px 0 40px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  border-radius:999px;padding:7px 16px;font-size:.82rem;color:var(--mut)}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(182,255,60,.5)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center;margin-top:36px}
+.h-line{display:block;overflow:hidden}
+.h-line>span{display:block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
+.h-line:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{to{transform:translateY(0)}}
+.hero h1{font-size:clamp(3rem,8.5vw,7.2rem);line-height:.95;font-weight:700;text-transform:uppercase}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero h1 .grad{background:linear-gradient(92deg,var(--lime),#7ee787 45%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin-top:26px;font-size:1.12rem;line-height:1.65;color:var(--mut);max-width:560px}
+.hero p.sub b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.portrait-card{position:relative;justify-self:center;transform:rotate(3deg);transition:transform .5s var(--ease)}
+.portrait-card:hover{transform:rotate(0deg) scale(1.03)}
+.portrait-card .frame{background:#fff;padding:12px 12px 46px;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.6);width:min(300px,80vw)}
+.portrait-card img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.portrait-card figcaption{font-family:'Caveat',cursive;color:#23222b;font-size:1.35rem;text-align:center;margin-top:8px}
+.sticker{position:absolute;font-family:'Space Grotesk';font-weight:700;font-size:.78rem;letter-spacing:.04em;
+  padding:8px 14px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.45);z-index:3;white-space:nowrap}
+.sticker.gold{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#241300;top:-16px;left:-22px;transform:rotate(-8deg)}
+.sticker.lime{background:var(--lime);color:#0b0b0b;bottom:-14px;right:-16px;transform:rotate(5deg)}
+.floaty{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;transition:.35s var(--ease)}
+.stat:hover{transform:translateY(-5px);border-color:rgba(182,255,60,.4)}
+.stat .num{font-family:'Space Grotesk';font-size:2.1rem;font-weight:700}
+.stat .num em{font-style:normal;color:var(--lime)}
+.stat .lab{color:var(--mut);font-size:.85rem;margin-top:5px;line-height:1.45}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* marquee */
+.marquee{margin-top:64px;border-block:1px solid var(--line);padding:16px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{font-family:'Space Grotesk';font-weight:600;font-size:1.05rem;letter-spacing:.06em;padding:0 22px;color:var(--mut);white-space:nowrap}
+.mq-track span i{font-style:normal;color:var(--lime)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:110px 0 20px;position:relative}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.kicker{font-family:'Space Grotesk';font-size:.85rem;letter-spacing:.22em;color:var(--lime);text-transform:uppercase;font-weight:600}
+.sec h2{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:700;line-height:1.05;text-transform:uppercase;margin-top:12px}
+.sec h2 .gold{background:linear-gradient(92deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec .lede{color:var(--mut);max-width:440px;line-height:1.65;font-size:1rem}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(38px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* ===== THE MOMENT ===== */
+.moment{position:relative}
+.watermark{position:absolute;top:6px;left:0;font-family:'Space Grotesk';font-weight:700;font-size:clamp(9rem,26vw,22rem);
+  line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,181,46,.16);pointer-events:none;white-space:nowrap;z-index:0}
+.moment .wrap{position:relative;z-index:1}
+.moment-grid{display:grid;grid-template-columns:7fr 5fr;gap:28px;align-items:start}
+.tilt-wrap{perspective:1200px}
+.polaroid{background:#fdfdf8;padding:16px 16px 14px;border-radius:10px;transform:rotate(-2.4deg);
+  box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,181,46,.35);position:relative;transition:transform .15s ease-out;will-change:transform;cursor:pointer}
+.polaroid .ph{overflow:hidden;border-radius:5px;position:relative}
+.polaroid img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease)}
+.polaroid:hover img{transform:scale(1.05)}
+.polaroid .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);
+  transform:translateX(-120%);transition:transform 1.1s var(--ease);pointer-events:none}
+.polaroid:hover .shine{transform:translateX(120%)}
+.tape{position:absolute;width:110px;height:30px;background:rgba(255,214,64,.55);backdrop-filter:blur(2px);
+  border-inline:2px dashed rgba(255,255,255,.5);z-index:4;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.tape.t1{top:-14px;left:34px;transform:rotate(-9deg)}
+.tape.t2{top:-12px;right:44px;transform:rotate(14deg);width:86px}
+.polaroid .cap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 6px 4px;color:#26242e}
+.polaroid .cap .hand{font-family:'Caveat',cursive;font-size:1.65rem;font-weight:700;line-height:1.15}
+.polaroid .cap .small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7a7768;font-weight:600;text-align:right;line-height:1.7}
+.rank-badge{position:absolute;top:-26px;right:-10px;z-index:5;background:linear-gradient(130deg,var(--gold),#ff7a2e);color:#2a1500;
+  font-family:'Space Grotesk';font-weight:700;padding:12px 18px;border-radius:14px;transform:rotate(6deg);
+  box-shadow:0 18px 40px rgba(255,138,60,.4);border:2px dashed rgba(42,21,0,.35);text-align:center;line-height:1.15}
+.rank-badge b{font-size:1.25rem;display:block}
+.rank-badge span{font-size:.68rem;letter-spacing:.14em}
+.shot-stack{display:flex;flex-direction:column;gap:22px}
+.viewfinder{background:#0b0b12;border:1px solid var(--line);border-radius:18px;padding:12px;position:relative;
+  box-shadow:0 30px 70px rgba(0,0,0,.55);transition:transform .15s ease-out;will-change:transform}
+.viewfinder::before,.viewfinder::after{content:"";position:absolute;width:26px;height:26px;z-index:3}
+.viewfinder::before{top:6px;left:6px;border-top:3px solid var(--lime);border-left:3px solid var(--lime);border-top-left-radius:10px}
+.viewfinder::after{bottom:6px;right:6px;border-bottom:3px solid var(--lime);border-right:3px solid var(--lime);border-bottom-right-radius:10px}
+.screen{position:relative;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.screen video{width:100%;height:100%;object-fit:cover}
+.rec{position:absolute;top:12px;left:12px;z-index:3;display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.55);
+  backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;font-size:.72rem;font-weight:600;letter-spacing:.12em}
+.rec i{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.15}}
+.playov{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55));cursor:pointer;transition:opacity .35s}
+.playov.hide{opacity:0;pointer-events:none}
+.playbtn{width:74px;height:74px;border-radius:50%;background:var(--gold);border:none;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 16px 40px rgba(255,181,46,.45);transition:.3s var(--ease);animation:floaty 3.5s ease-in-out infinite}
+.playbtn:hover{transform:scale(1.12) rotate(-4deg)}
+.playbtn svg{margin-left:4px}
+.vcontrols{display:flex;align-items:center;gap:12px;padding:12px 4px 2px}
+.vbtn{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;cursor:pointer;transition:.25s;flex:none}
+.vbtn:hover{background:rgba(255,181,46,.25);transform:translateY(-1px)}
+.vbar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;cursor:pointer}
+.vfill{position:absolute;inset:0 auto 0 0;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.vtime{font-size:.78rem;color:var(--mut);font-variant-numeric:tabular-nums;flex:none;min-width:76px;text-align:right}
+.vcap{padding:0 6px 4px;color:var(--mut);font-size:.92rem;line-height:1.6}
+.vcap b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.fact{border:1px solid rgba(255,181,46,.28);background:linear-gradient(160deg,rgba(255,181,46,.09),rgba(255,255,255,.02));
+  border-radius:18px;padding:20px;transition:.35s var(--ease)}
+.fact:hover{transform:translateY(-5px) rotate(-.5deg);border-color:rgba(255,181,46,.6)}
+.fact .fv{font-family:'Space Grotesk';font-weight:700;font-size:1.35rem;color:var(--gold)}
+.fact .fl{font-size:.8rem;color:var(--mut);margin-top:5px;line-height:1.5}
+@media(max-width:960px){.moment-grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.polaroid{transform:rotate(-1deg)}}
+
+/* felicitation band */
+.felicitation{margin-top:88px}
+.felicitation h3{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.08;text-transform:uppercase;margin-top:12px}
+.felicitation h3 .gold{background:linear-gradient(92deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.polaroid.wide{transform:rotate(1.1deg)}
+.polaroid.wide .ph img{aspect-ratio:21/10}
+.f-grid2{display:grid;grid-template-columns:5fr 7fr;gap:28px;margin-top:28px;align-items:start}
+.f-side{display:flex;flex-direction:column;gap:18px}
+.chapters{display:flex;gap:8px;flex-wrap:wrap;padding:2px 6px 6px}
+.chapter{font:inherit;font-size:.78rem;font-weight:600;color:var(--gold);background:rgba(255,181,46,.1);border:1px solid rgba(255,181,46,.35);border-radius:999px;padding:7px 13px;cursor:pointer;transition:.25s var(--ease)}
+.chapter:hover{background:var(--gold);color:#241300;transform:translateY(-2px)}
+@media(max-width:960px){.f-grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.polaroid.wide .ph img{aspect-ratio:4/3;object-position:center 35%}.rank-badge{right:12px;padding:9px 12px;transform:rotate(6deg) scale(.85);transform-origin:top right}.rank-badge b{font-size:1rem}}
+.ed-grid{display:grid;grid-template-columns:7fr 5fr;gap:28px;align-items:start}
+.facts3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:960px){.ed-grid{grid-template-columns:1fr}.facts3{grid-template-columns:1fr}}
+
+/* work bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px;position:relative;overflow:hidden;
+  transition:.4s var(--ease);display:flex;flex-direction:column;gap:14px}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;transition:.4s;
+  background:linear-gradient(130deg,var(--lime),var(--vio),transparent 60%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card:hover{transform:translateY(-6px);background:var(--panel2)}
+.card:hover::after{opacity:1}
+.card.big{grid-column:span 4}.card.wide{grid-column:span 2}.card.small{grid-column:span 3}
+@media(max-width:960px){.card.big,.card.wide,.card.small{grid-column:span 6}}
+.card .idx{font-family:'Space Grotesk';font-size:.8rem;letter-spacing:.18em;color:var(--mut)}
+.card h3{font-size:1.55rem;font-weight:700;line-height:1.15}
+.card p{color:var(--mut);line-height:1.65;font-size:.95rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.74rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--mut);background:rgba(255,255,255,.03)}
+.card .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;color:var(--lime)}
+.card .go .arr{transition:.3s var(--ease)}
+.card:hover .go .arr{transform:translate(3px,-3px)}
+.card .arrowbig{position:absolute;top:22px;right:24px;font-size:1.4rem;color:var(--mut);transition:.35s var(--ease)}
+.card:hover .arrowbig{color:var(--lime);transform:rotate(0deg) translate(2px,-2px)}
+
+/* stack */
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.stack-grid{grid-template-columns:1fr}}
+.stackcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:.35s var(--ease)}
+.stackcard:hover{transform:translateY(-5px)}
+.stackcard h3{font-size:1.1rem;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.stackcard h3 .sw{width:12px;height:12px;border-radius:4px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-size:.85rem;font-weight:500;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:8px 15px;transition:.25s;cursor:default}
+.chip:hover{background:var(--lime);color:#0b0b0b;transform:rotate(-2deg) scale(1.06);border-color:transparent}
+
+/* journey */
+.tl{position:relative;margin-left:8px;padding-left:34px;border-left:2px dashed rgba(255,255,255,.15)}
+.tl-item{position:relative;padding:0 0 34px}
+.tl-item::before{content:"";position:absolute;left:-43px;top:4px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--lime)}
+.tl-item.gold::before{border-color:var(--gold)}
+.tl-item .when{font-family:'Space Grotesk';font-size:.8rem;letter-spacing:.16em;color:var(--lime);font-weight:600}
+.tl-item.gold .when{color:var(--gold)}
+.tl-item h3{font-size:1.25rem;margin:7px 0 6px}
+.tl-item p{color:var(--mut);line-height:1.65;max-width:640px;font-size:.95rem}
+
+/* contact */
+.contact-card{border-radius:calc(var(--r) + 8px);padding:clamp(36px,6vw,72px);position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#15102e,#0c1420 55%,#0a1f12);border:1px solid var(--line);text-align:center}
+.contact-card h2{font-size:clamp(2.2rem,6vw,4.4rem);text-transform:uppercase;line-height:1.02}
+.contact-card h2 .grad{background:linear-gradient(92deg,var(--lime),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact-card p{color:var(--mut);margin:20px auto 34px;max-width:520px;line-height:1.65}
+.contact-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cbtn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+  border-radius:999px;padding:13px 24px;font-weight:600;font-size:.95rem;transition:.3s var(--ease)}
+.cbtn:hover{transform:translateY(-3px) rotate(-1deg);background:rgba(255,255,255,.12)}
+footer{padding:44px 0 54px;text-align:center;color:var(--mut);font-size:.88rem;position:relative;z-index:2}
+footer .fh{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .h-line>span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="blob b1" data-parallax="0.12"></div>
+<div class="blob b2" data-parallax="-0.08"></div>
+<div id="glow" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a class="logo" href="#top"><span class="dot">V</span> vishnu<span style="color:var(--lime)">.</span>ai</a>
+  <div class="navlinks">
+    <a href="#moment">The Moment</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#journey">Journey</a>
+  </div>
+  <a class="btn" href="mailto:nothingsvishnu@gmail.com">Let's talk ↗</a>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow rv in"><span class="pulse"></span> Open to AI engineering roles · Agentic AI &amp; Automation</span>
+      <div class="hero-grid">
+        <div>
+          <h1>
+            <span class="h-line"><span class="out">Vishnu</span></span>
+            <span class="h-line"><span class="grad">Ramachandra</span></span>
+          </h1>
+          <p class="sub">I build <b>agentic AI systems</b> that actually finish the job — multi-agent workflows, MCP integrations and automations that replace repetitive manual work. Also: <b>10th University Rank</b>, VTU — the first in BTI's history, felicitated at home. <b>Currently exploring my next role</b> — bring me an operations problem, and I'll bring the agents.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#moment">See the 10th-rank moment ★</a>
+            <a class="btn ghost" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé ↓</a>
+          </div>
+        </div>
+        <figure class="portrait-card rv d2">
+          <span class="sticker gold floaty">★ 10TH RANK · VTU</span>
+          <div class="frame">
+            <img src="assets/portrait.jpg" alt="Portrait of Vishnu Ramachandra">
+            <figcaption>that's me — the rank guy ↗</figcaption>
+          </div>
+          <span class="sticker lime floaty" style="animation-delay:1.2s">CGPA 9.11</span>
+        </figure>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><div class="num"><span data-count="9.11" data-dec="2">0</span></div><div class="lab">CGPA — B.E. Honours, Robotics &amp; AI</div></div>
+        <div class="stat rv d1"><div class="num"><em><span data-count="10">0</span>th</em></div><div class="lab">University Rank, VTU — first in institute history</div></div>
+        <div class="stat rv d2"><div class="num"><span data-count="8">0</span>+</div><div class="lab">Products, agents &amp; platforms shipped — 4 live in production</div></div>
+        <div class="stat rv d3"><div class="num"><span data-count="9">0</span> mo</div><div class="lab">Hands-on agentic AI &amp; ops automation experience</div></div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="mq-track" id="mq">
+        <span>AGENTIC AI <i>✦</i></span><span>MCP INTEGRATIONS <i>✦</i></span><span>n8n AUTOMATION <i>✦</i></span><span>MULTI-AGENT SYSTEMS <i>✦</i></span><span>PROMPT ENGINEERING <i>✦</i></span><span>ROBOTICS · ESP32-CAM <i>✦</i></span><span>FUSION 360 <i>✦</i></span><span>10TH UNIVERSITY RANK <i>✦</i></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- THE MOMENT -->
+  <section class="sec moment" id="moment">
+    <div class="watermark" data-parallax-x="0.25" aria-hidden="true">10TH&nbsp;RANK</div>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker rv">01 — The moment</div>
+          <h2 class="rv d1">10th rank.<br><span class="gold">Center stage.</span></h2>
+        </div>
+        <p class="lede rv d2">Annual Convocation, Session 2 — Dr. A.P.J. Abdul Kalam Auditorium. But the bigger first: BTI's first-ever VTU ranker — scroll down for the home felicitation, frame and film.</p>
+      </div>
+
+      <div class="moment-grid">
+        <!-- PHOTO FRAME -->
+        <div class="tilt-wrap rv">
+          <figure class="polaroid tilt" id="photoFrame" title="Hover to tilt · click to open full photo">
+            <span class="tape t1"></span><span class="tape t2"></span>
+            <div class="rank-badge"><b>★ 10TH</b><span>UNIVERSITY RANK</span></div>
+            <div class="ph">
+              <img src="assets/rank-photo.jpg" alt="Vishnu Ramachandra receiving his degree certificate on stage at the Annual Convocation, Session 2, at the Dr. A.P.J. Abdul Kalam Auditorium, ranked 10th at VTU">
+              <div class="shine"></div>
+            </div>
+            <figcaption class="cap">
+              <span class="hand">convocation day — still surreal ✦</span>
+              <span class="small">Annual Convocation<br>Session-2 · VTU</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- VIDEO FRAME -->
+        <div class="shot-stack">
+          <div class="viewfinder tilt rv d1 vp">
+            <figure>
+              <div class="screen">
+                <div class="rec"><i></i> STAGE CAM · REC</div>
+                <video src="assets/rank-video.mp4" poster="assets/rank-video-poster.jpg"
+                       preload="metadata" playsinline loop muted
+                       aria-label="Video: Vishnu walks onto the convocation stage in a white outfit with an orange sash, receives his certificate, and poses for the camera."></video>
+                <div class="playov">
+                  <button class="playbtn" aria-label="Play the 10th rank convocation video">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="#241300"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8z"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="vcontrols">
+                <button class="vbtn play-toggle" aria-label="Play or pause convocation video">
+                  <svg class="ico-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8z"/></svg>
+                  <svg class="ico-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+                </button>
+                <div class="vbar" role="slider" aria-label="Seek convocation video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="vfill"></div></div>
+                <span class="vtime">0:00 / 0:09</span>
+                <button class="vbtn mute-btn" aria-label="Toggle sound">
+                  <svg class="ico-mute" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path d="M16 9l5 6M21 9l-5 6"/></svg>
+                  <svg class="ico-sound" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                </button>
+              </div>
+              <figcaption class="vcap"><b>Watch the walk — 9 seconds of proof.</b> On stage, certificate in hand, pose for the shutter.</figcaption>
+            </figure>
+          </div>
+          <div class="fact rv d2" style="border-radius:18px">
+            <div class="fv" style="font-size:1.05rem">"Rank is a receipt. The work after it is the flex."</div>
+            <div class="fl">Honours in Robotics &amp; AI completed alongside the 4-year degree — then straight into building agents for a living.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FELICITATION -->
+      <div class="felicitation">
+        <div class="sec-head" style="margin-bottom:30px">
+          <div>
+            <div class="kicker rv" style="color:var(--gold)">The felicitation</div>
+            <h3 class="rv d1">First in BTI history.<br><span class="gold">Honored at home.</span></h3>
+          </div>
+          <p class="lede rv d2">He is the first student from Bangalore Technological Institute to secure a VTU university rank since the institute was established — so back home, they felicitated him. The banner, the shawl, the memento, the garland: the full sequence is in the film.</p>
+        </div>
+
+        <div class="tilt-wrap rv">
+          <figure class="polaroid wide tilt" title="Hover to tilt · click to open full photo">
+            <span class="tape t1"></span><span class="tape t2"></span>
+            <div class="rank-badge" style="transform:rotate(-5deg)"><b>★ FIRST-EVER</b><span>VTU RANK · BTI</span></div>
+            <div class="ph">
+              <img src="assets/felicitation-photo.jpg" alt="Vishnu Ramachandra seated center stage at a felicitation ceremony at Bangalore Technological Institute, being presented a memento and shawl by dignitaries — honored as the institute's first-ever VTU university ranker">
+              <div class="shine"></div>
+            </div>
+            <figcaption class="cap">
+              <span class="hand">felicitated at home — first ever ✦</span>
+              <span class="small">Bangalore Technological Institute<br>Estd. 2001 · Felicitation</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="f-grid2">
+          <div class="viewfinder tilt vp rv">
+            <figure>
+              <div class="screen">
+                <div class="rec"><i></i> FELICITATION CAM</div>
+                <video src="assets/felicitation-video.mp4" poster="assets/felicitation-poster.jpg"
+                       preload="metadata" playsinline muted
+                       aria-label="Video: the felicitation ceremony at Bangalore Technological Institute. Vishnu is honored on stage as the institute's first VTU university ranker — garlanded, shawled, and presented a memento."></video>
+                <div class="playov">
+                  <button class="playbtn" aria-label="Play the felicitation video">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="#241300"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8z"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="vcontrols">
+                <button class="vbtn play-toggle" aria-label="Play or pause felicitation video">
+                  <svg class="ico-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8z"/></svg>
+                  <svg class="ico-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+                </button>
+                <div class="vbar" role="slider" aria-label="Seek felicitation video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="vfill"></div></div>
+                <span class="vtime">0:00 / 3:46</span>
+                <button class="vbtn mute-btn" aria-label="Toggle sound">
+                  <svg class="ico-mute" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path d="M16 9l5 6M21 9l-5 6"/></svg>
+                  <svg class="ico-sound" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                </button>
+              </div>
+              <figcaption class="vcap"><b>The full felicitation — 3:46.</b> Dais announcements, then the honor itself. Jump to a chapter:</figcaption>
+              <div class="chapters">
+                <button class="chapter" data-seek="0">0:00 · The dais</button>
+                <button class="chapter" data-seek="170">2:50 · Garlanded &amp; shawled</button>
+                <button class="chapter" data-seek="200">3:20 · The memento</button>
+              </div>
+            </figure>
+          </div>
+          <div class="f-side">
+            <div class="fact rv d1">
+              <div class="fv">Estd. 2001 → first rank</div>
+              <div class="fl">A quarter-century after Bangalore Technological Institute was established, its first-ever VTU university rank — and a home-stage felicitation to match. <b style="color:var(--ink)">10th University Rank · CGPA 9.11</b></div>
+            </div>
+            <div class="fact rv d2">
+              <div class="fv">Shawl · Garland · Memento</div>
+              <div class="fl">The complete home-honor sequence, uncut in the film — announcements from the dais, then Vishnu brought center stage for the felicitation.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENGINEERS' DAY -->
+      <div class="felicitation">
+        <div class="sec-head" style="margin-bottom:30px">
+          <div>
+            <div class="kicker rv">The Engineers' Day honour</div>
+            <h3 class="rv d1">59th Engineers' Day.<br><span class="gold">Now — Er. Vishnu.</span></h3>
+          </div>
+          <p class="lede rv d2">His final-year project was selected for seed funding by The Institution of Engineers (India), Karnataka State Centre, Bengaluru — presented on the 59th Engineers' Day stage, 15 September 2026, with Hon'ble Chief Minister Sri D. K. Shivakumar as Chief Guest. That day, Karnataka's engineers officially received the “Er.” prefix.</p>
+        </div>
+
+        <div class="ed-grid">
+          <div class="tilt-wrap rv">
+            <figure class="polaroid wide tilt" title="Hover to tilt · click to open full photo">
+              <span class="tape t1"></span><span class="tape t2"></span>
+              <div class="rank-badge"><b>★ 59TH</b><span>ENGINEERS' DAY · IEI</span></div>
+              <div class="ph">
+                <img src="assets/engineers-day-1.jpg" alt="Vishnu Ramachandra receiving the seed-funding document on stage at the 59th Engineers' Day celebrations of The Institution of Engineers (India), Karnataka State Centre, Bengaluru, in front of a banner naming Hon'ble Chief Minister Sri D. K. Shivakumar as Chief Guest">
+                <div class="shine"></div>
+              </div>
+              <figcaption class="cap">
+                <span class="hand">seed-funded on Engineers' Day ✦</span>
+                <span class="small">IEI Karnataka State Centre<br>15 Sep 2026 · Bengaluru</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="tilt-wrap rv d1">
+            <figure class="polaroid wide tilt" title="Hover to tilt · click to open full photo">
+              <span class="tape t2"></span>
+              <div class="ph">
+                <img src="assets/engineers-day-2.jpg" alt="Vishnu Ramachandra with his team and IEI officials holding the seed-funding document at the 59th Engineers' Day celebrations, minutes after the presentation">
+                <div class="shine"></div>
+              </div>
+              <figcaption class="cap">
+                <span class="hand">same stage, three minutes later ✦</span>
+                <span class="small">59th Engineers' Day<br>IEI · Bengaluru</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="facts facts3">
+          <div class="fact rv"><div class="fv">IEI seed funding</div><div class="fl">Final-year project selected for seed funding by The Institution of Engineers (India), Karnataka State Centre, Bengaluru</div></div>
+          <div class="fact rv d1"><div class="fv">15 Sep 2026 · 59th Engineers' Day</div><div class="fl">Presented with Hon'ble Chief Minister Sri D. K. Shivakumar as Chief Guest — “Engineers build a better tomorrow”</div></div>
+          <div class="fact rv d2"><div class="fv">Er. Vishnu</div><div class="fl">The “Er.” prefix officially announced for Karnataka's engineers on Engineers' Day — a remarkable day for the fraternity, and a forever-prefix for the name</div></div>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact rv"><div class="fv">9.11 CGPA</div><div class="fl">B.E. with Honours — Robotics &amp; Artificial Intelligence</div></div>
+        <div class="fact rv d1"><div class="fv">10th Rank · 1st in BTI history</div><div class="fl">First VTU university rank since the institute's establishment</div></div>
+        <div class="fact rv d2"><div class="fv">June 2026</div><div class="fl">Bangalore Technological Institute · Session-2 convocation</div></div>
+        <div class="fact rv d3"><div class="fv">Dr. A.P.J. Abdul Kalam Auditorium</div><div class="fl">The stage in the frame — where the moment happened</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="kicker rv">02 — Selected work</div><h2 class="rv d1">Things I've<br>actually shipped</h2></div>
+        <p class="lede rv d2">Production-shaped AI, not slideware. Two fraud-fighting products live on Vercel, agents running unattended on cron, and a grant-funded robot that plants crops.</p>
+      </div>
+      <div class="bento">
+        <article class="card big rv">
+          <span class="arrowbig">↗</span>
+          <div class="idx">01 · FEATURED · PROMPTWARS BENGALURU '26</div>
+          <h3>Second Opinion</h3>
+          <p>A 10-second scam circuit breaker for India. It detects the coercion sequence — authority, urgency, secrecy, payment — and fires a full-screen STOP takeover at the secrecy sentence, with a grounded quote from the victim's own words and a trusted-person alert.</p>
+          <div class="tags"><span class="tag">Fraud Shield track</span><span class="tag">Live-listen beta</span><span class="tag">Evidence-grounded</span></div>
+          <a class="go" href="https://second-opinion-silk-omega.vercel.app" target="_blank" rel="noopener">Open the live demo <span class="arr">↗</span></a>
+        </article>
+        <article class="card wide rv d1">
+          <span class="arrowbig">↗</span>
+          <div class="idx">02 · PRODUCTION</div>
+          <h3>FraudShield AI</h3>
+          <p>Explainable, evidence-linked scam analysis for calls, messages, links, screenshots &amp; voice notes. 16 weighted indicators, every claim tied to a verbatim quote.</p>
+          <a class="go" href="https://fraudshield-ai-beryl.vercel.app" target="_blank" rel="noopener">Live app <span class="arr">↗</span></a>
+        </article>
+        <article class="card wide rv">
+          <span class="arrowbig">↗</span>
+          <div class="idx">03 · MULTI-AGENT SYSTEM</div>
+          <h3>One-Man Agentic OS</h3>
+          <p>A personal agentic operating system — specialised agents collaborating as a crew to plan, delegate and deliver, wired via MCP with cron runs and an Obsidian memory layer.</p>
+          <div class="tags"><span class="tag">MCP</span><span class="tag">Cron</span><span class="tag">Obsidian memory</span></div>
+        </article>
+        <article class="card wide rv d1">
+          <span class="arrowbig">↗</span>
+          <div class="idx">04 · GRANT-FUNDED ROBOT</div>
+          <h3>AgriBot · 6-DOF</h3>
+          <p>6-DOF crop-planting robot on Raspberry Pi Pico + ESP32-CAM — mechanical &amp; electrical build owned end-to-end. Selected for SRP 2025-26 and seed-funded by The Institution of Engineers (India) — presented at the 59th Engineers' Day, Bengaluru.</p>
+          <div class="tags"><span class="tag">ESP32-CAM</span><span class="tag">Pi Pico</span><span class="tag">IEI seed-funded</span><span class="tag">59th Engineers' Day '26</span></div>
+        </article>
+        <article class="card big rv">
+          <span class="arrowbig">↗</span>
+          <div class="idx">05 · AGENT ENGINEERING</div>
+          <h3>Data Science Engineer Agent</h3>
+          <p>An AI agent that takes a data-science request from prompt to result — agentic orchestration for rapid delivery, plus reusable skill (.md) files and master prompt structures that standardise agent behaviour across LLMs.</p>
+          <div class="tags"><span class="tag">Prompt engineering</span><span class="tag">Context engineering</span><span class="tag">Loop engineering</span></div>
+        </article>
+        <article class="card small rv d1">
+          <span class="arrowbig">↗</span>
+          <div class="idx">06 · EDUCATION TECH</div>
+          <h3>AI &amp; Robotics Academy</h3>
+          <p>A 15-slide school partnership pitch — turning my honours background into a STEM program schools can actually adopt.</p>
+          <a class="go" href="pitch/index.html" target="_blank" rel="noopener">View the deck <span class="arr">↗</span></a>
+        </article>
+        <article class="card small rv d2">
+          <span class="arrowbig">↗</span>
+          <div class="idx">07 · INTERACTIVE</div>
+          <h3>AI Capability Lab</h3>
+          <p>Eight capabilities of AI, demonstrated hands-on — built for classrooms, curiosity and the next generation of rank-holders.</p>
+          <a class="go" href="lab/index.html" target="_blank" rel="noopener">Enter the lab <span class="arr">↗</span></a>
+        </article>
+        <article class="card small rv">
+          <span class="arrowbig">↗</span>
+          <div class="idx">08 · LANGUAGE PLATFORM</div>
+          <h3>Kanasu Kāṇu</h3>
+          <p>Scroll less. Build more. — a full Kannada learning platform with curriculum, learning paths, printable workbooks and an AI lab for young learners.</p>
+          <a class="go" href="https://kanasukanu.vercel.app" target="_blank" rel="noopener">Visit the platform <span class="arr">↗</span></a>
+        </article>
+        <article class="card small rv d1">
+          <span class="arrowbig">↗</span>
+          <div class="idx">09 · TRAINING</div>
+          <h3>Free AI Tools for Schools</h3>
+          <p>Training, live demos and an honest comparison of free AI tools — built to upskill teachers and students without the paid-tier trap.</p>
+          <a class="go" href="https://free-ai-tools-school.vercel.app" target="_blank" rel="noopener">Open the training <span class="arr">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="sec" id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="kicker rv">03 — The stack</div><h2 class="rv d1">Weapons of<br>choice</h2></div>
+        <p class="lede rv d2">Hover a chip. Yes, they do things.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stackcard rv">
+          <h3><span class="sw" style="background:var(--lime)"></span>Agents &amp; Automation</h3>
+          <div class="chips">
+            <span class="chip">Claude Code</span><span class="chip">Claude Cowork</span><span class="chip">Codex</span><span class="chip">MCP Servers</span><span class="chip">n8n</span><span class="chip">Hermes Agent</span><span class="chip">OpenClaw</span><span class="chip">DeepSeek Harness</span><span class="chip">Multi-Agent Orchestration</span><span class="chip">Cron Automations</span><span class="chip">GitHub Copilot</span>
+          </div>
+        </div>
+        <div class="stackcard rv d1">
+          <h3><span class="sw" style="background:var(--vio)"></span>AI Engineering</h3>
+          <div class="chips">
+            <span class="chip">Prompt Engineering</span><span class="chip">Context Engineering</span><span class="chip">Loop Engineering</span><span class="chip">Generative AI</span><span class="chip">LLMs</span><span class="chip">Obsidian Memory</span><span class="chip">Reusable Skill Files</span><span class="chip">OpenCode</span><span class="chip">Perplexity</span>
+          </div>
+        </div>
+        <div class="stackcard rv d2">
+          <h3><span class="sw" style="background:var(--gold)"></span>Design, Make &amp; Supply Chain</h3>
+          <div class="chips">
+            <span class="chip">Autodesk Fusion 360</span><span class="chip">ESP32-CAM</span><span class="chip">Raspberry Pi Pico</span><span class="chip">Robotics Prototyping</span><span class="chip">3D Modelling</span><span class="chip">Sheet Metal &amp; Machining</span><span class="chip">Procurement &amp; Sourcing</span><span class="chip">Indigenization</span><span class="chip">Tender &amp; Bid Process</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="sec" id="journey">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="kicker rv">04 — Journey</div><h2 class="rv d1">Receipts,<br>in order</h2></div>
+      </div>
+      <div class="tl">
+        <div class="tl-item rv">
+          <div class="when">MAY — OCT 2026</div>
+          <h3>AI Engineer · Learners Byte, Hyderabad</h3>
+          <p>Architected agentic workflows and operations automations — agents wired into business tools via MCP, master prompt structures, and cron-scheduled runs executing unattended.</p>
+        </div>
+        <div class="tl-item rv">
+          <div class="when">JAN — MAY 2026</div>
+          <h3>Intern, Generative &amp; Agentic AI · Learners Byte</h3>
+          <p>Built AI agents and n8n workflow automations; evaluated generative tools against use cases; completed the Codexpert track comparing language trade-offs.</p>
+        </div>
+        <div class="tl-item rv">
+          <div class="when">FEB — APR 2026</div>
+          <h3>Graduate Engineering Trainee · Venttup Ventures, Bengaluru</h3>
+          <p>Designed hardware in Fusion 360 for B2B manufacturing; worked with procurement, localization and NPD teams; studied machining and fabrication on supplier shop floors.</p>
+        </div>
+        <div class="tl-item gold rv">
+          <div class="when">JUNE 2026 · THE HEADLINE</div>
+          <h3>B.E. Honours, Robotics &amp; AI — 10th University Rank</h3>
+          <p>CGPA 9.11 with Honours completed alongside the 4-year degree at Bangalore Technological Institute (estd. 2001), VTU — the institute's first-ever university rank, marked by a home-stage felicitation (see “The Moment” ↑).</p>
+        </div>
+        <div class="tl-item rv">
+          <div class="when">2025–26</div>
+          <h3>AgriBot — SRP Selected, IEI Seed-Funded</h3>
+          <p>6-DOF agricultural robot selected for the Student Research Project Programme (2025–26) and seed-funded by The Institution of Engineers (India), Karnataka State Centre — the final-year project honoured at the 59th Engineers' Day, Bengaluru, on 15 Sep 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact" style="padding-bottom:90px">
+    <div class="wrap">
+      <div class="contact-card rv">
+        <div class="kicker" style="color:var(--gold)">05 — What's next</div>
+        <h2 style="margin-top:16px">Let's build the<br><span class="grad">next agent</span></h2>
+        <p>I'm currently seeking my next AI engineering role — agentic AI for operations, manufacturing, or something nobody's automated yet. My inbox is open, and the agents are warmed up.</p>
+        <div class="contact-row">
+          <a class="btn" href="mailto:nothingsvishnu@gmail.com">nothingsvishnu@gmail.com ↗</a>
+          <a class="cbtn" href="tel:+916361222162">+91 63612 22162</a>
+          <a class="cbtn" href="https://www.linkedin.com/in/vishnu-r-63095b282" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="cbtn" href="https://github.com/Vishuu77" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="cbtn" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fh">rank secured. now the work compounds ✦</div>
+    <p style="margin-top:10px">© <span id="yr">2026</span> Vishnu Ramachandra · Chintamani, Karnataka · Built with obsession &amp; too much coffee</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* nav shadow */
+  var nav = document.getElementById("nav");
+  addEventListener("scroll", function(){ nav.classList.toggle("scrolled", scrollY > 24); }, {passive:true});
+
+  /* marquee: duplicate track for seamless loop */
+  var mq = document.getElementById("mq"); mq.innerHTML += mq.innerHTML;
+
+  /* scroll reveal */
+  var rvIO = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); rvIO.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll(".rv:not(.in)").forEach(function(el){ rvIO.observe(el); });
+
+  /* counters */
+  function animateCount(el){
+    var end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || 0, 10), t0 = null, dur = 1400;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (end * e).toFixed(dec);
+      if(p < 1) requestAnimationFrame(step); else el.textContent = end.toFixed(dec);
+    }
+    if(reduced){ el.textContent = end.toFixed(dec); return; }
+    requestAnimationFrame(step);
+  }
+  var cIO = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ animateCount(e.target); cIO.unobserve(e.target); } });
+  }, {threshold:.5});
+  document.querySelectorAll("[data-count]").forEach(function(el){ cIO.observe(el); });
+
+  /* parallax */
+  if(!reduced){
+    var pxEls = document.querySelectorAll("[data-parallax],[data-parallax-x]"), ticking = false;
+    function onScroll(){
+      var y = scrollY;
+      pxEls.forEach(function(el){
+        if(el.hasAttribute("data-parallax-x")){
+          var r = el.parentElement.getBoundingClientRect();
+          var prog = (r.top + r.height/2 - innerHeight/2) / innerHeight;
+          el.style.transform = "translateX(" + (-prog * parseFloat(el.dataset.parallaxX) * 100) + "px)";
+        } else {
+          el.style.transform = "translateY(" + (y * parseFloat(el.dataset.parallax)) + "px)";
+        }
+      });
+      ticking = false;
+    }
+    addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+    onScroll();
+  }
+
+  /* cursor glow (fine pointers only) */
+  if(window.matchMedia("(pointer:fine)").matches && !reduced){
+    var glow = document.getElementById("glow"), gx = innerWidth/2, gy = innerHeight*0.4, tx = gx, ty = gy;
+    addEventListener("mousemove", function(e){ tx = e.clientX; ty = e.clientY; }, {passive:true});
+    (function loop(){
+      gx += (tx - gx) * .08; gy += (ty - gy) * .08;
+      glow.style.left = gx + "px"; glow.style.top = gy + "px";
+      requestAnimationFrame(loop);
+    })();
+  } else { document.getElementById("glow").style.display = "none"; }
+
+  /* 3D tilt frames */
+  if(window.matchMedia("(pointer:fine)").matches && !reduced){
+    document.querySelectorAll(".tilt").forEach(function(el){
+      el.addEventListener("mousemove", function(e){
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = "perspective(1100px) rotateY(" + (px*7) + "deg) rotateX(" + (-py*7) + "deg) scale(1.015)";
+      });
+      el.addEventListener("mouseleave", function(){ el.style.transform = ""; });
+    });
+  }
+
+  /* photo click -> open full size (any polaroid) */
+  document.querySelectorAll(".polaroid").forEach(function(pf){
+    pf.addEventListener("click", function(){
+      var img = pf.querySelector("img");
+      if(img) window.open(img.getAttribute("src"), "_blank");
+    });
+  });
+
+  /* ===== video players (convocation + felicitation) ===== */
+  function fmt(s){
+    s = Math.max(0, Math.floor(s || 0));
+    var m = Math.floor(s / 60), sec = s % 60;
+    return m + ":" + (sec < 10 ? "0" : "") + sec;
+  }
+  var allVideos = document.querySelectorAll(".vp video");
+  document.querySelectorAll(".vp").forEach(function(box){
+    var v = box.querySelector("video"), ov = box.querySelector(".playov"),
+        bigPlay = box.querySelector(".playbtn"), tog = box.querySelector(".play-toggle"),
+        icoPlay = box.querySelector(".ico-play"), icoPause = box.querySelector(".ico-pause"),
+        bar = box.querySelector(".vbar"), fill = box.querySelector(".vfill"),
+        time = box.querySelector(".vtime"), muteBtn = box.querySelector(".mute-btn"),
+        icoMute = box.querySelector(".ico-mute"), icoSound = box.querySelector(".ico-sound");
+    function syncIcon(){
+      var playing = !v.paused && !v.ended;
+      icoPlay.style.display = playing ? "none" : "";
+      icoPause.style.display = playing ? "" : "none";
+      ov.classList.toggle("hide", playing);
+    }
+    function toggle(){
+      if(v.paused || v.ended){ if(v.ended) v.currentTime = 0; v.play().catch(function(){}); }
+      else v.pause();
+    }
+    bigPlay.addEventListener("click", function(e){ e.stopPropagation(); toggle(); });
+    ov.addEventListener("click", toggle);
+    tog.addEventListener("click", toggle);
+    v.addEventListener("click", toggle);
+    v.addEventListener("play", function(){
+      allVideos.forEach(function(o){ if(o !== v && !o.paused) o.pause(); });
+      syncIcon();
+    });
+    v.addEventListener("pause", syncIcon); v.addEventListener("ended", syncIcon);
+    v.addEventListener("loadedmetadata", function(){ time.textContent = fmt(0) + " / " + fmt(v.duration); });
+    v.addEventListener("timeupdate", function(){
+      if(v.duration){ var p = (v.currentTime / v.duration) * 100; fill.style.width = p + "%"; bar.setAttribute("aria-valuenow", Math.round(p)); }
+      time.textContent = fmt(v.currentTime) + " / " + fmt(v.duration);
+    });
+    bar.addEventListener("click", function(e){
+      var r = bar.getBoundingClientRect(), p = (e.clientX - r.left) / r.width;
+      if(v.duration) v.currentTime = p * v.duration;
+    });
+    bar.addEventListener("keydown", function(e){
+      if(!v.duration) return;
+      if(e.key === "ArrowRight"){ v.currentTime = Math.min(v.duration, v.currentTime + 2); e.preventDefault(); }
+      if(e.key === "ArrowLeft"){ v.currentTime = Math.max(0, v.currentTime - 2); e.preventDefault(); }
+      if(e.key === " " || e.key === "Enter"){ toggle(); e.preventDefault(); }
+    });
+    muteBtn.addEventListener("click", function(){
+      v.muted = !v.muted;
+      icoMute.style.display = v.muted ? "" : "none";
+      icoSound.style.display = v.muted ? "none" : "";
+      if(!v.muted && v.paused) v.play().catch(function(){});
+    });
+    box.querySelectorAll("[data-seek]").forEach(function(ch){
+      ch.addEventListener("click", function(){
+        v.currentTime = parseFloat(ch.getAttribute("data-seek")) || 0;
+        v.play().catch(function(){});
+      });
+    });
+    /* autoplay (muted) while the frame is on screen, pause when it leaves */
+    if(!reduced && "IntersectionObserver" in window){
+      var vIO = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){ v.play().catch(function(){}); }
+          else if(!v.paused){ v.pause(); }
+        });
+      }, {threshold:.35});
+      vIO.observe(v);
+    }
+    syncIcon();
+  });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

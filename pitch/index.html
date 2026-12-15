@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishnu — AI &amp; Robotics Academy | 15-Slide Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F5F0;
+  --ink:#0E1526;
+  --ink2:#3A4454;
+  --muted:#8A8F9C;
+  --line:#E4DFD3;
+  --white:#FFFFFF;
+  --cobalt:#2547F4;
+  --amber:#E86A12;
+  --teal:#0E9384;
+  --plum:#7C3AED;
+  --rose:#D6416B;
+  --mint:#DDF3EC;
+  --sky:#E7ECFF;
+  --peach:#FFEBDD;
+  --lilac:#F0E9FF;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --display:'Manrope',var(--sans);
+  --shadow:0 18px 50px -24px rgba(16,24,40,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+.deck{position:relative;height:100dvh;width:100vw;overflow:hidden}
+.progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--cobalt),var(--plum),var(--amber));z-index:60;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:clamp(24px,3.9vh,50px) clamp(28px,5vw,88px) clamp(60px,7vh,72px);background:var(--paper);overflow:hidden}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(1100px 560px at 88% -12%,rgba(37,71,244,.07),transparent 62%),radial-gradient(900px 480px at -8% 112%,rgba(232,106,18,.055),transparent 62%)}
+.slide>*{position:relative;z-index:1}
+.slide.active{display:flex;animation:enter .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.s-head{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(16px,2.4vh,28px)}
+.eyebrow{display:flex;align-items:center;gap:9px;font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--cobalt)}
+.eyebrow::before{content:"";width:24px;height:2px;background:currentColor;border-radius:2px}
+h2.title{font-family:var(--display);font-weight:700;font-size:clamp(29px,3.1vw,46px);line-height:1.1;letter-spacing:-.028em;color:var(--ink);max-width:26ch;text-wrap:balance}
+h2.title em,h1 em{font-style:normal;color:var(--cobalt)}
+.lede{color:var(--ink2);font-size:clamp(13.5px,1.06vw,16.5px);line-height:1.55;max-width:74ch}
+.content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,1.8vh,20px)}
+.s-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 10px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#9A9EA8;padding-top:10px}
+.src{font-size:9.5px;line-height:1.6;color:#9A9EA8;letter-spacing:.02em}
+.src a{color:#7C808C;text-decoration:none;border-bottom:1px dotted #C4BFB2}
+.src a:hover{color:var(--cobalt);border-color:var(--cobalt)}
+.g2{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(22px,3.4vw,56px);align-items:center;min-height:0}
+.stack{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,16px);min-height:0}
+.cards{display:grid;gap:clamp(10px,1.2vw,15px)}
+.cols-2{grid-template-columns:1fr 1fr}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(13px,1.45vw,19px);box-shadow:0 1px 0 rgba(16,24,40,.03),0 14px 30px -26px rgba(16,24,40,.35)}
+.card h3{font:700 clamp(14px,1.05vw,16px)/1.3 var(--sans);color:var(--ink);margin-bottom:5px;letter-spacing:-.01em}
+.card p{font-size:clamp(11.5px,.86vw,13px);color:var(--ink2);line-height:1.55}
+.card .mini{margin-top:6px;font-size:11px;color:var(--muted);font-style:italic}
+.icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:9px;background:var(--sky);color:var(--cobalt);flex:none}
+.icon svg{width:18px;height:18px}
+.i-mint{background:var(--mint);color:var(--teal)}
+.i-peach{background:var(--peach);color:var(--amber)}
+.i-lilac{background:var(--lilac);color:var(--plum)}
+.i-rose{background:#FCE7EE;color:var(--rose)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--white);font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--cobalt)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font:500 11.5px/1 var(--sans);color:var(--ink);white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--dot,var(--cobalt));flex:none}
+.chip.sm{padding:4px 9px;font-size:10px}
+.callout{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(90deg,#FFF7ED,#FFFDF9);border:1px solid #F3DFC8;border-radius:13px;padding:11px 15px;font-size:12px;line-height:1.5;color:#7C4A16}
+.callout b{color:#4A2A0C}
+.callout.blue{background:linear-gradient(90deg,#EEF1FF,#FBFCFE);border-color:#D5DCF8;color:#2C3A6B}
+.callout.blue b{color:#101828}
+.photo{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(16,24,40,.09);box-shadow:var(--shadow);min-height:0;background:#DCD7CB}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo img.top{object-position:50% 16%}
+.photo .float{position:absolute;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-radius:11px;padding:7px 11px;font:600 11px/1.3 var(--sans);color:var(--ink);box-shadow:0 10px 24px -12px rgba(16,24,40,.4);border:1px solid rgba(255,255,255,.7);display:flex;align-items:center;gap:6px}
+.photo .float i{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,40,0) 52%,rgba(16,24,40,.42));pointer-events:none}
+.photo.plain::after{display:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,15px)}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(13px,1.4vw,18px);display:flex;flex-direction:column;gap:2px}
+.stat b{font-family:var(--display);font-weight:800;font-size:clamp(25px,2.5vw,38px);line-height:1;color:var(--ink);letter-spacing:-.03em}
+.stat b span{color:var(--cobalt)}
+.stat em{font:700 9px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-style:normal;margin-top:2px}
+.stat p{font-size:11px;line-height:1.5;color:var(--muted);margin-top:2px}
+.donut{position:relative;display:grid;place-items:center;border-radius:50%;flex:none;width:76px;aspect-ratio:1;background:conic-gradient(var(--cobalt) calc(var(--val) * 1%),#ECE7DB 0)}
+.donut::before{content:"";position:absolute;inset:13%;background:#fff;border-radius:50%}
+.donut b{position:relative;font-family:var(--display);font-weight:800;font-size:15px;color:var(--ink)}
+.donut-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 26px -18px rgba(16,24,40,.35)}
+.donut-card p{font-size:11px;line-height:1.45;color:var(--ink2);max-width:17ch}
+.rings{position:relative;width:min(330px,26vw);aspect-ratio:1;margin:0 auto}
+.ring{position:absolute;border-radius:50%;border:1.5px solid #C9D4FF;display:flex;justify-content:center;align-items:flex-start;padding-top:12px;font:700 9px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#4356B8}
+.ring.r1{inset:0;background:#EEF1FF}
+.ring.r2{inset:12%;background:#DDE4FF;border-color:#B4C2FF}
+.ring.r3{inset:24%;background:#C7D3FF;border-color:#96A9FF;color:#2C3E9E}
+.ring.r4{inset:36%;background:linear-gradient(145deg,#2547F4,#4F6BFF);border:none;color:#fff;align-items:center;padding:0 8px;font-size:8.5px;letter-spacing:.09em;line-height:1.3;text-align:center;font-weight:800;box-shadow:inset 0 0 30px rgba(255,255,255,.18)}
+.ring-legend{display:flex;flex-wrap:wrap;gap:7px 16px;justify-content:center;margin-top:12px}
+.ring-legend span{display:inline-flex;align-items:center;gap:5px;font:500 10.5px var(--sans);color:var(--ink2)}
+.ring-legend i{width:9px;height:9px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(16,24,40,.12)}
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 14px}
+.row .num{font-family:var(--display);font-weight:800;font-size:16px;color:var(--cobalt);width:26px;flex:none}
+.row h3{font:700 13px/1.3 var(--sans);color:var(--ink);flex:none;min-width:96px}
+.row p{font-size:11.5px;color:var(--ink2);line-height:1.45}
+.ev-grid{display:grid;grid-template-columns:1.05fr 1.05fr .62fr;gap:clamp(12px,1.6vw,22px);align-items:stretch;min-height:0}
+.ev-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,1.5vw,20px);display:flex;flex-direction:column;gap:10px}
+.ev-card .ev-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ev-card h3{font:800 13px/1.2 var(--sans);letter-spacing:.02em}
+.ev-card .flag{font:700 8.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ev-item{display:flex;gap:10px;align-items:flex-start;padding-top:9px;border-top:1px dashed var(--line)}
+.ev-item:first-of-type{border-top:0;padding-top:0}
+.ev-item .date{font:700 8.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);flex:none;width:86px;padding-top:1px}
+.ev-item p{font-size:11.5px;line-height:1.5;color:var(--ink2)}
+.ev-item p b{color:var(--ink)}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:7px;margin:3px 0}
+.checklist li{font-size:12px;line-height:1.45;color:var(--ink2);padding-left:20px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:800}
+.outcome-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(15px,1.6vw,22px);display:flex;flex-direction:column;gap:6px}
+.outcome-card h3{font-family:var(--display);font-weight:800;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.01em}
+.outcome-card .oc-tag{font:700 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.outcome-card .oc-foot{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;line-height:1.5;color:var(--ink2)}
+.outcome-card .oc-foot b{color:var(--ink)}
+.outcome-card.teach .oc-tag{color:var(--amber)}
+.tool-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tool-strip .label{font:700 9.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:none}
+.skill-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,1.5vw,20px);display:flex;flex-direction:column;gap:10px}
+.skill-card h3{font-family:var(--display);font-weight:800;font-size:clamp(15px,1.3vw,18px);letter-spacing:-.01em}
+.craft{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.craft-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 9px}
+.craft-card b{font-family:var(--display);font-weight:800;font-size:18px;line-height:1;color:var(--cobalt);display:block}
+.craft-card span{display:block;font:700 8px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:3px 0 2px}
+.craft-card p{font-size:9px;line-height:1.4;color:var(--muted)}
+.promptbox{background:#101828;color:#E6EAF2;border-radius:12px;padding:11px 14px;font:11px/1.65 ui-monospace,"Cascadia Mono",Consolas,monospace}
+.promptbox .plabel{font:700 8px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px;color:#9DB4FF}
+.promptbox .strong{color:#D6E0FF}
+.loop{display:flex;align-items:stretch;gap:6px}
+.loop-step{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
+.loop-step b{display:block;font:700 10.5px/1.2 var(--sans);color:var(--ink)}
+.loop-step span{font-size:8.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+.arr{align-self:center;color:#BEB7A7;font-size:14px;flex:none}
+.agent-row{display:flex;align-items:baseline;gap:8px;font-size:11px;line-height:1.45;color:var(--ink2);padding:6px 0;border-bottom:1px dashed var(--line)}
+.agent-row:last-of-type{border-bottom:0}
+.agent-row b{color:var(--ink);flex:none}
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}
+.rung{background:linear-gradient(180deg,#fff,#FBF8F1);border:1px solid var(--line);border-radius:12px;padding:10px 11px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.rung:nth-child(1){height:118px}
+.rung:nth-child(2){height:144px}
+.rung:nth-child(3){height:170px}
+.rung:nth-child(4){height:196px}
+.rung:nth-child(5){height:222px;background:linear-gradient(180deg,#101828,#1C2A47);border-color:#101828;color:#fff}
+.rung .lv{font:700 8px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.rung:nth-child(5) .lv{color:#FFB27A}
+.rung b{font:700 11px/1.3 var(--sans)}
+.rung span{font-size:9px;line-height:1.45;color:var(--muted)}
+.rung:nth-child(5) span{color:#AAB6CC}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.2vw,15px)}
+.tier{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:7px}
+.tier .t-eyebrow{font:700 9px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--cobalt)}
+.tier h3{font-family:var(--display);font-weight:800;font-size:clamp(18px,1.65vw,23px);line-height:1.15;letter-spacing:-.02em}
+.tier .t-for{font:600 11px/1.3 var(--sans);color:var(--amber)}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:4px;margin:2px 0}
+.tier li{font-size:11px;line-height:1.45;color:var(--ink2);padding-left:15px;position:relative}
+.tier li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.tier .t-out{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.5;color:var(--ink2)}
+.tier .t-out b{color:var(--ink)}
+.tier.hot{background:linear-gradient(175deg,#101828,#1D2B49);border-color:#101828;color:#fff}
+.tier.hot .t-eyebrow{color:#FFB27A}
+.tier.hot h3{color:#fff}
+.tier.hot .t-for{color:#BFD0FF}
+.tier.hot li{color:#C7D0E0}
+.tier.hot li::before{color:#5EEAD4}
+.tier.hot .t-out{border-color:rgba(255,255,255,.18);color:#C7D0E0}
+.tier.hot .t-out b{color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(86px,1fr);gap:clamp(9px,1vw,13px);min-height:0}
+.ptile{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-height:0}
+.ptile h3{font:700 12.5px/1.3 var(--sans)}
+.ptile p{font-size:10.5px;line-height:1.45;color:var(--muted)}
+.ptile .tag{font:700 8px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--cobalt);margin-bottom:2px}
+.ptile.photo-tile{padding:0;position:relative;overflow:hidden;border-color:rgba(16,24,40,.12)}
+.ptile.photo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ptile.photo-tile .plabel{position:absolute;left:9px;bottom:9px;z-index:2;background:rgba(255,255,255,.93);border-radius:7px;padding:4px 8px;font:600 9.5px/1.2 var(--sans);color:var(--ink)}
+.roll-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(18px,2.8vw,44px);min-height:0}
+.road{display:flex;flex-direction:column;gap:12px;position:relative;padding-left:18px}
+.road::before{content:"";position:absolute;left:3px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--cobalt),#D9D2C2)}
+.stop{position:relative}
+.stop::before{content:"";position:absolute;left:-19px;top:4px;width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid var(--cobalt)}
+.stop .wk{font:700 9px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:3px}
+.stop h3{font:700 12.5px/1.3 var(--sans);margin-bottom:2px}
+.stop p{font-size:11px;line-height:1.45;color:var(--ink2)}
+.eng{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;display:flex;align-items:center;gap:12px}
+.eng .e-name{font:700 12px/1.3 var(--sans);color:var(--ink);min-width:120px}
+.eng .e-dur{font:700 8.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);flex:none;width:72px}
+.eng .e-best{font-size:10.5px;line-height:1.4;color:var(--muted)}
+.kpis{display:flex;flex-wrap:wrap;gap:8px}
+.kpi{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 10.5px/1 var(--sans);color:var(--ink2)}
+.kpi b{color:var(--cobalt);font-weight:700}
+.cred-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px}
+.cred-row .icon{margin:0}
+.cred-row h3{font:700 13.5px/1.3 var(--sans);margin-bottom:3px}
+.cred-row p{font-size:11.5px;line-height:1.5;color:var(--ink2)}
+.credit-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.badge{font:700 8.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;background:var(--sky);color:#2C3A6B;border-radius:5px;padding:3px 6px}
+.badge.amber{background:#FFF0E1;color:#8A4A0F}
+.badge.mint{background:var(--mint);color:#0B5F55}
+.quote-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}
+.quote-card::before{content:"“";font-family:var(--display);font-size:44px;line-height:0;color:var(--cobalt);position:absolute;top:18px;left:14px;opacity:.3;font-weight:800}
+.quote-card p{font-family:var(--display);font-weight:600;font-size:clamp(13px,1.15vw,16px);line-height:1.45;color:var(--ink);padding-left:26px;letter-spacing:-.01em}
+.quote-card span{display:block;font:600 9.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-left:26px;margin-top:8px}
+.presenter{display:flex;align-items:center;gap:12px;margin-top:clamp(14px,2.2vh,24px)}
+.avatar{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--cobalt),var(--plum));color:#fff;font:800 15px var(--display);box-shadow:0 8px 20px -8px rgba(37,71,244,.5)}
+.presenter b{display:block;font:700 13.5px/1.3 var(--sans);color:var(--ink)}
+.presenter span{font-size:11px;color:var(--muted);line-height:1.45}
+.brandrow{display:flex;align-items:center;gap:11px;margin-bottom:clamp(18px,3.2vh,36px);font:800 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);flex-wrap:wrap}
+.brandmark{width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;font:800 13px var(--display)}
+.brandrow .sep{color:#C4BFB2}
+.brandrow .loc{color:var(--muted);letter-spacing:.13em}
+h1.hero{font-family:var(--display);font-weight:700;font-size:clamp(44px,5.5vw,82px);line-height:1.01;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+h1.hero em{font-style:normal;color:var(--cobalt)}
+.hero-sub{font-size:clamp(13.5px,1.1vw,17px);line-height:1.6;color:var(--ink2);max-width:47ch;margin-top:clamp(10px,1.6vh,16px)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(12px,1.8vh,18px)}
+.slide.dark{background:#0B1424}
+.slide.dark::before{background:radial-gradient(1000px 600px at 85% -10%,rgba(37,71,244,.25),transparent 60%),radial-gradient(800px 500px at 0% 115%,rgba(232,106,18,.12),transparent 60%)}
+.slide.dark .eyebrow{color:#FFB27A}
+.slide.dark h2.title{color:#fff}
+.slide.dark h2.title em{color:#FFB27A}
+.slide.dark .lede{color:#B9C4D6}
+.slide.dark .s-foot{color:#5D6B84}
+.cta-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,3.6vw,56px);align-items:center;min-height:0}
+.cta-steps{display:flex;flex-direction:column;gap:10px}
+.cta-step{display:flex;gap:13px;align-items:flex-start;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.045);border-radius:14px;padding:13px 16px}
+.cta-step .n{width:27px;height:27px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--cobalt),var(--plum));color:#fff;font:800 12px var(--display)}
+.cta-step b{display:block;font:700 13px/1.3 var(--sans);color:#fff}
+.cta-step span{font-size:11px;line-height:1.45;color:#AAB6CC}
+.contact-card{background:#fff;border-radius:20px;padding:clamp(18px,2vw,26px);color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.contact-card .c-eyebrow{font:700 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt);margin-bottom:9px}
+.contact-card h3{font-family:var(--display);font-weight:800;font-size:clamp(21px,1.9vw,28px);line-height:1.1;margin-bottom:2px;letter-spacing:-.02em}
+.contact-card .role{font-size:11.5px;color:var(--muted);margin-bottom:13px}
+.contact-lines{display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--ink2)}
+.contact-lines b{color:var(--ink);font-weight:600}
+.qr{width:76px;height:76px;border-radius:12px;border:1px solid var(--line);flex:none;background:repeating-conic-gradient(#101828 0% 25%,#fff 0% 50%) 0 0/12px 12px;position:relative;overflow:hidden}
+.qr::after{content:"QR";position:absolute;inset:0;display:grid;place-items:center;font:800 11px var(--display);color:#fff;background:rgba(16,24,40,.55)}
+.contact-foot{display:flex;align-items:center;gap:14px;margin-top:15px;padding-top:13px;border-top:1px dashed var(--line)}
+.contact-foot p{font-size:10px;line-height:1.5;color:var(--muted)}
+.closing{font-family:var(--display);font-weight:600;font-style:italic;font-size:clamp(15px,1.3vw,19px);line-height:1.45;color:#fff;margin-top:clamp(15px,2vh,22px);max-width:40ch;letter-spacing:-.01em}
+.closing span{color:#FFB27A}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px clamp(18px,3vw,40px) 12px;pointer-events:none;background:linear-gradient(180deg,rgba(247,245,240,0),rgba(247,245,240,.86) 55%)}
+.nav .brand{display:flex;align-items:center;gap:8px;font:800 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#7C808C;pointer-events:auto}
+.nav .brand .m{width:18px;height:18px;border-radius:5px;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 9px var(--display)}
+.nav .controls{display:flex;align-items:center;gap:8px;pointer-events:auto}
+.nav .count{font:700 10.5px/1 var(--sans);letter-spacing:.08em;color:#6F7480;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+.nbtn{width:33px;height:33px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:14px;line-height:1;box-shadow:0 6px 16px -10px rgba(16,24,40,.4);transition:transform .15s ease,border-color .15s ease}
+.nbtn:hover{transform:translateY(-1px);border-color:#C9C3B4}
+.nbtn:active{transform:translateY(0)}
+body.on-dark .nav{background:linear-gradient(180deg,rgba(11,20,36,0),rgba(11,20,36,.9) 55%)}
+body.on-dark .nav .brand{color:#8FA0BD}
+body.on-dark .nav .brand .m{background:#fff;color:#0B1424}
+body.on-dark .nav .count{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#C7D0E0}
+body.on-dark .nbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.hint{position:fixed;bottom:58px;left:50%;transform:translateX(-50%);z-index:56;background:rgba(16,24,40,.88);color:#fff;border-radius:999px;padding:8px 14px;font:500 11px/1 var(--sans);letter-spacing:.04em;pointer-events:none;transition:opacity .5s ease;white-space:nowrap}
+.hint.hide{opacity:0}
+@media (max-width:980px){
+  .g2,.cta-grid,.roll-grid,.ev-grid{grid-template-columns:1fr}
+  .photo{display:none}
+  .cols-3,.tiers,.pgrid{grid-template-columns:1fr 1fr}
+  .ladder{grid-template-columns:1fr 1fr;display:grid}
+  .rung{height:auto!important}
+  .nav .brand{display:none}
+}
+@media (max-height:800px){
+  .slide{padding-top:16px;padding-bottom:52px}
+  .s-head{gap:7px;margin-bottom:12px}
+  h2.title{font-size:clamp(25px,2.9vw,38px)}
+  .lede{font-size:12.5px}
+  .content{gap:10px}
+  .card{padding:10px 12px}
+  .card h3{font-size:13px}
+  .card p{font-size:10.5px}
+  .icon{width:27px;height:27px;margin-bottom:6px;border-radius:8px}
+  .icon svg{width:14px;height:14px}
+  .chip{padding:4px 9px;font-size:10px}
+  .chip.sm{padding:3px 7px;font-size:9px}
+  .stat{padding:10px 12px}
+  .stat p{font-size:9.5px}
+  .stat b{font-size:clamp(20px,2.2vw,30px)}
+  .ev-card{padding:11px 13px;gap:7px}
+  .ev-item p{font-size:10px}
+  .checklist li{font-size:10.5px;gap:5px}
+  .outcome-card{padding:12px 14px}
+  .ladder{gap:7px}
+  .rung:nth-child(1){height:92px}
+  .rung:nth-child(2){height:112px}
+  .rung:nth-child(3){height:132px}
+  .rung:nth-child(4){height:152px}
+  .rung:nth-child(5){height:172px}
+  .tier{padding:12px 14px;gap:5px}
+  .tier li{font-size:10px}
+  .pgrid{gap:8px}
+  .ptile{padding:9px 11px}
+  .roll-grid{gap:20px}
+  .cred-row{padding:10px 12px}
+  .cred-row p{font-size:10.5px}
+  .callout{padding:8px 11px;font-size:10.5px}
+  .src{font-size:8.5px}
+  .s-foot{font-size:8.5px;padding-top:6px}
+  .photo .float{font-size:10px;padding:5px 8px}
+  .presenter{margin-top:12px}
+  .nav{padding:8px 20px 9px}
+  .promptbox{font-size:9.5px;padding:9px 11px}
+  .craft-card b{font-size:16px}
+  .craft-card p{font-size:8px}
+  .cta-step{padding:10px 13px}
+  .cta-step b{font-size:11.5px}
+  .cta-step span{font-size:10px}
+  .closing{font-size:13px}
+  .contact-card h3{font-size:21px}
+  .contact-lines{font-size:10.5px;gap:4px}
+}
+@media print{
+  @page{size:landscape;margin:0}
+  body{overflow:visible;background:#fff}
+  .deck{height:auto;overflow:visible}
+  .progress,.nav,.hint{display:none!important}
+  .slide{display:flex!important;position:relative;height:100vh;page-break-after:always;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+<section class="slide">
+  <div class="brandrow">
+    <span class="brandmark">V</span>
+    Vishnu · AI &amp; Robotics Academy
+    <span class="sep">·</span>
+    <span class="loc">School &amp; College Partnership · Bengaluru</span>
+  </div>
+  <div class="content">
+    <div class="g2" style="grid-template-columns:1.06fr .94fr">
+      <div>
+        <h1 class="hero">The AI-Ready <em>Generation</em>.</h1>
+        <p class="hero-sub">A hands-on AI &amp; Robotics program that helps students move from using technology to building with it — aligned to CBSE, NEP 2020 and Karnataka's AI push.</p>
+        <div class="meta-row">
+          <span class="pill"><span class="dot"></span>Classes 6–12 + Degree</span>
+          <span class="pill"><span class="dot" style="background:var(--teal)"></span>Free tools only</span>
+          <span class="pill"><span class="dot" style="background:var(--amber)"></span>On-campus or hybrid</span>
+        </div>
+        <div class="presenter">
+          <div class="avatar">V</div>
+          <div>
+            <b>Vishnu</b>
+            <span>BE Robotics &amp; AI · CGPA 9.11 · VTU Rank 10 · IEI Seed-Funded</span>
+          </div>
+        </div>
+      </div>
+      <div class="photo" style="height:min(60vh,500px)">
+        <img src="assets/title.jpg" alt="Students collaborating on technology">
+        <span class="float" style="top:14px;right:14px"><i></i>Zero software licence cost</span>
+        <span class="float" style="top:52px;right:14px"><i style="background:var(--amber)"></i>Every student ships a project</span>
+        <span class="float" style="bottom:14px;left:14px"><i style="background:var(--plum)"></i>Built for real classrooms</span>
+      </div>
+    </div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">Why now</span>
+    <h2 class="title">The job market is being rewritten. <em>Right now.</em></h2>
+    <p class="lede">AI is already reshaping hiring, business and daily life. The question is whether your students meet it as creators — or as consumers.</p>
+  </div>
+  <div class="content">
+    <div class="g2">
+      <div class="stats">
+        <div class="stat"><b>39<span>%</span></b><em>WEF · 2025</em><p>of workers' core skills will change by 2030.</p></div>
+        <div class="stat"><b>86<span>%</span></b><em>WEF · 2025</em><p>of employers expect AI to transform their business by 2030.</p></div>
+        <div class="stat"><b>170<span>M</span></b><em>New jobs</em><p>created by 2030; 92M displaced — a net gain of 78M roles.</p></div>
+        <div class="stat"><b>77<span>%</span></b><em>WEF · 2025</em><p>of employers plan to reskill their workforce to work with AI.</p></div>
+      </div>
+      <div class="photo" style="height:min(56vh,460px)">
+        <img src="assets/urgency.jpg" alt="Close-up of a circuit board">
+        <div class="donut-card" style="position:absolute;left:12px;bottom:12px;z-index:3">
+          <div class="donut" style="--val:39"><b>39%</b></div>
+          <p>of core skills change by 2030 — every sector, every role.</p>
+        </div>
+        <span class="float" style="top:14px;left:14px"><i style="background:var(--cobalt)"></i>AI &amp; big data = fastest-growing skill</span>
+      </div>
+    </div>
+    <div class="src">Source: <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener">World Economic Forum, Future of Jobs Report 2025</a></div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">The foundation</span>
+    <h2 class="title">What AI actually is — in one slide.</h2>
+    <p class="lede">AI is software that learns patterns from data and uses them to reason, create and act. It is not magic — it is pattern recognition at industrial scale.</p>
+  </div>
+  <div class="content">
+    <div class="g2">
+      <div class="stack">
+        <div class="callout blue"><span>◆</span><span><b>Key idea:</b> teach concepts, not just the buttons. Concepts outlast every app.</span></div>
+        <div>
+          <p style="font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">AI is already in their pockets</p>
+          <div class="chips">
+            <span class="chip"><i></i>Maps ETA</span>
+            <span class="chip"><i style="background:var(--teal)"></i>UPI fraud alerts</span>
+            <span class="chip"><i style="background:var(--amber)"></i>YouTube &amp; Spotify picks</span>
+            <span class="chip"><i style="background:var(--plum)"></i>Face unlock</span>
+            <span class="chip"><i style="background:var(--rose)"></i>Voice assistants</span>
+            <span class="chip"><i style="background:var(--cobalt)"></i>ChatGPT &amp; Gemini</span>
+          </div>
+        </div>
+        <div class="photo plain" style="height:min(25vh,200px)">
+          <img src="assets/whatis.jpg" alt="Abstract representation of artificial intelligence">
+          <span class="float" style="bottom:10px;right:10px"><i style="background:var(--cobalt)"></i>Patterns in → intelligence out</span>
+        </div>
+      </div>
+      <div>
+        <div class="rings">
+          <div class="ring r1">Artificial Intelligence</div>
+          <div class="ring r2">Machine Learning</div>
+          <div class="ring r3">Deep Learning</div>
+          <div class="ring r4">GENERATIVE AI</div>
+        </div>
+        <div class="ring-legend">
+          <span><i style="--c:#EEF1FF"></i>AI — the whole field</span>
+          <span><i style="--c:#DDE4FF"></i>ML — learns from data</span>
+          <span><i style="--c:#C7D3FF"></i>DL — neural networks</span>
+          <span><i style="--c:#2547F4"></i>GenAI — creates content</span>
+        </div>
+        <p style="font-size:11px;line-height:1.5;color:var(--muted);text-align:center;margin-top:9px">Week 1: students <b style="color:var(--ink)">train a real model</b> — not just hear about one.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">The evidence</span>
+    <h2 class="title">India's curriculum has already moved. So has Karnataka.</h2>
+    <p class="lede">AI is no longer an optional club — it is examinable, board-recognised and state-funded. Here is the proof.</p>
+  </div>
+  <div class="content">
+    <div class="ev-grid">
+      <div class="ev-card">
+        <div class="ev-head"><h3>CBSE · National curriculum</h3><span class="flag">Board-recognised</span></div>
+        <div class="ev-item"><span class="date">2026–27 · 3–8</span><p><b>CT &amp; AI curriculum</b> — 100 hrs/year in middle stage, including 20 hrs of AI per class.</p></div>
+        <div class="ev-item"><span class="date">Class IX–X</span><p><b>AI subject 417</b> — 210 hours; 100 marks (50 theory + 50 practical).</p></div>
+        <div class="ev-item"><span class="date">Class XI–XII</span><p><b>AI subject 843</b> — “AI Assistant” job role, capstone + industry certification.</p></div>
+        <div class="ev-item"><span class="date">NEP 2020</span><p>Coding and <b>computational thinking</b> from the middle stage — national policy.</p></div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-head"><h3>Karnataka · State momentum</h3><span class="flag">Last 18 months</span></div>
+        <div class="ev-item"><span class="date">Oct 2026</span><p><b>AI training in Class 9</b> government schools; extension to Class 6 planned.</p></div>
+        <div class="ev-item"><span class="date">Mar 2026</span><p><b>AI tutor for 12.28 lakh students</b> (Classes 8–12) with IIT Dharwad.</p></div>
+        <div class="ev-item"><span class="date">2025–26</span><p><b>Avishkar Innovation Labs</b> in 123 schools — AI, robotics and electronics.</p></div>
+        <div class="ev-item"><span class="date">Aug 2026</span><p><b>KEO AI PCs</b> for government schools; AI University + Robotics Zone announced.</p></div>
+      </div>
+      <div class="photo" style="min-height:100%">
+        <img src="assets/cbse.jpg" alt="School classroom">
+        <span class="float" style="top:12px;left:12px"><i></i>417 &amp; 843</span>
+        <span class="float" style="bottom:12px;left:12px"><i style="background:var(--amber)"></i>Class 6 → 12 pathway</span>
+      </div>
+    </div>
+    <div class="src">Sources: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295050" target="_blank" rel="noopener">PIB — NEP 2020</a> · <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247963" target="_blank" rel="noopener">PIB — CT &amp; AI 3–8</a> · <a href="https://cbseacademic.nic.in/skill-education-curriculum.html" target="_blank" rel="noopener">CBSE — AI 417/843</a> · <a href="https://indianexpress.com/article/education/karnataka-school-education-chief-minister-announces-artificial-intelligence-course-government-schools-class-6-10908469/" target="_blank" rel="noopener">Indian Express — AI from Class 6</a> · <a href="https://www.hindustantimes.com/india-news/karnataka-budget-announces-ai-tutor-for-1-2-million-students-101772826097909.html" target="_blank" rel="noopener">HT — AI tutor</a> · <a href="https://timesofindia.indiatimes.com/city/hubballi/avishkar-labs-coming-up-in-five-govt-schools-to-boost-innovation/articleshow/125491242.cms" target="_blank" rel="noopener">TOI — Avishkar Labs</a> · <a href="https://cm.karnataka.gov.in/999/keo-launch-to-take-ai-computing-to-every-government-school-in-karnataka:-chief-minister-d.k.-shivakumar/en" target="_blank" rel="noopener">CM Karnataka — KEO</a></div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">The case · students</span>
+    <h2 class="title">Why every student needs AI now.</h2>
+    <p class="lede">Not because it is fashionable — because the definition of a “well-educated” student is being rewritten in real time.</p>
+  </div>
+  <div class="content">
+    <div class="g2">
+      <div class="cards cols-2">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+          <h3>Future-proof careers</h3>
+          <p>AI &amp; big data is the fastest-growing skill globally; AI/ML roles top the fastest-growing jobs to 2030.</p>
+        </div>
+        <div class="card">
+          <div class="icon i-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg></div>
+          <h3>A new basic literacy</h3>
+          <p>Reading, writing, arithmetic — and now prompting, verifying and creating with AI, safely.</p>
+        </div>
+        <div class="card">
+          <div class="icon i-peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <h3>A learning multiplier</h3>
+          <p>A Socratic AI tutor, available 24/7, that strengthens study habits — it does not replace them.</p>
+        </div>
+        <div class="card">
+          <div class="icon i-lilac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+          <h3>Creator-economy proof</h3>
+          <p>A portfolio of shipped projects now speaks louder than a page of marks — in admissions and hiring.</p>
+        </div>
+      </div>
+      <div class="photo" style="height:min(54vh,440px)">
+        <img src="assets/students.jpg" alt="Student learning with technology">
+        <span class="float" style="top:14px;right:14px"><i style="background:var(--cobalt)"></i>From consumers → creators</span>
+        <span class="float" style="bottom:14px;left:14px"><i style="background:var(--amber)"></i>Portfolio &gt; marks</span>
+      </div>
+    </div>
+    <div class="src">Source: <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/" target="_blank" rel="noopener">WEF Future of Jobs 2025 — Skills Outlook</a></div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">The scope</span>
+    <h2 class="title">It's not a student subject — it's a whole-campus skill.</h2>
+    <p class="lede">If we train only students, we create a generation of users with no guides. The campus has to move together.</p>
+  </div>
+  <div class="content">
+    <div class="g2">
+      <div class="rows">
+        <div class="row"><span class="num">01</span><h3>Students</h3><p>Learning superpower — a personal tutor, coach and creative studio in one.</p></div>
+        <div class="row"><span class="num">02</span><h3>Teachers</h3><p>Co-teacher and time-saver — planning, assessment and feedback in minutes.</p></div>
+        <div class="row"><span class="num">03</span><h3>Parents</h3><p>Awareness and guardrails — so AI is guided at home, not hidden.</p></div>
+        <div class="row"><span class="num">04</span><h3>Institutions</h3><p>Reputation and admissions edge — the campus becomes visibly AI-first.</p></div>
+        <div class="row"><span class="num">05</span><h3>Professionals</h3><p>Every career is becoming an AI career; fluency is the new baseline.</p></div>
+        <div class="callout"><span>◆</span><span><b>Safety is part of the curriculum:</b> age-appropriate tools · teacher oversight · no personal data in prompts · cite &amp; verify · screen-time balance.</span></div>
+      </div>
+      <div class="stack">
+        <div class="photo" style="height:min(46vh,380px)">
+          <img src="assets/teachers.jpg" alt="Student in an online learning session">
+          <span class="float" style="bottom:14px;left:14px"><i style="background:var(--teal)"></i>One campus. One standard.</span>
+        </div>
+        <div class="src" style="text-align:center">Aligned with <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener">UNESCO guidance on generative AI in education</a></div>
+      </div>
+    </div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">Outcomes</span>
+    <h2 class="title">What students and teachers walk away with.</h2>
+    <p class="lede">Outcomes you can show parents, principals and boards — not vague “AI exposure”.</p>
+  </div>
+  <div class="content">
+    <div class="cards cols-2" style="gap:clamp(12px,1.5vw,18px)">
+      <div class="outcome-card">
+        <span class="oc-tag">For students</span>
+        <h3>Skills they can demo</h3>
+        <ul class="checklist">
+          <li>Certified AI literacy, rubric-assessed</li>
+          <li>6–10 portfolio projects with demo videos</li>
+          <li>Prompt &amp; agent fluency — the skill employers test</li>
+          <li>One robotics build: sensors, logic and code</li>
+          <li>Competition-ready for ATL Marathon, CBSE Science Exhibition &amp; WRO</li>
+        </ul>
+        <div class="oc-foot"><b>Every student presents live on Showcase Day</b> — to parents, leadership and press.</div>
+      </div>
+      <div class="outcome-card teach">
+        <span class="oc-tag">For teachers</span>
+        <h3>Time and capability back</h3>
+        <ul class="checklist">
+          <li>Lesson and unit planning in minutes</li>
+          <li>Question banks, rubrics and answer keys</li>
+          <li>First-pass feedback on student drafts</li>
+          <li>Clear parent communication, English &amp; Kannada</li>
+          <li>Train-the-trainer certification and ongoing coaching</li>
+        </ul>
+        <div class="oc-foot"><b>Teachers lead the transformation</b> — the program builds in-house AI champions, not dependency.</div>
+      </div>
+    </div>
+    <div class="callout blue"><span>◆</span><span><b>77% of employers</b> prioritise reskilling for AI (WEF 2025). The same logic applies to faculty: early adopters become school leaders.</span></div>
+    <div class="src">Source: <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/4-workforce-strategies/" target="_blank" rel="noopener">WEF Future of Jobs 2025 — Workforce strategies</a></div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">Capabilities</span>
+    <h2 class="title">What AI can do — and the free stack we teach.</h2>
+    <p class="lede">Six capabilities, one browser, zero licence cost. This is the same toolkit world-class teams use — available to every student.</p>
+  </div>
+  <div class="content">
+    <div class="cards cols-3">
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H8l-4 4V5z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Read &amp; write</h3><p>Draft, summarise, translate and rewrite at any reading level.</p></div>
+      <div class="card"><div class="icon i-peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-7 7"/></svg></div><h3>See &amp; create images</h3><p>Illustrations, posters and campaign visuals from a prompt.</p></div>
+      <div class="card"><div class="icon i-lilac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3>Make video &amp; avatars</h3><p>Text-to-video, AI presenters and instant reels.</p></div>
+      <div class="card"><div class="icon i-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Speak &amp; listen</h3><p>Voice agents, pronunciation coaches and audio summaries.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg></div><h3>Code &amp; build</h3><p>Write, debug and explain code in plain English.</p></div>
+      <div class="card"><div class="icon i-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div><h3>Act as agents</h3><p>AI that plans, uses tools and completes multi-step work.</p></div>
+    </div>
+    <div class="tool-strip">
+      <span class="label">The free stack</span>
+      <div class="chips" style="flex:1">
+        <span class="chip sm"><i></i>Gemini</span>
+        <span class="chip sm"><i style="background:#10A37F"></i>ChatGPT</span>
+        <span class="chip sm"><i style="background:#D97757"></i>Claude</span>
+        <span class="chip sm"><i style="background:#0A7CFF"></i>Copilot</span>
+        <span class="chip sm"><i style="background:#20808D"></i>Perplexity</span>
+        <span class="chip sm"><i style="background:#F59E0B"></i>NotebookLM</span>
+        <span class="chip sm"><i style="background:#111"></i>Grok</span>
+        <span class="chip sm"><i style="background:var(--plum)"></i>LMArena</span>
+        <span class="chip sm"><i style="background:var(--rose)"></i>Higgsfield</span>
+        <span class="chip sm"><i style="background:#8B3DFF"></i>Canva</span>
+        <span class="chip sm"><i style="background:#111"></i>Runway</span>
+        <span class="chip sm"><i style="background:#0EA5E9"></i>HeyGen</span>
+        <span class="chip sm"><i style="background:#EA4B71"></i>n8n</span>
+        <span class="chip sm"><i style="background:#FF4F00"></i>Zapier</span>
+        <span class="chip sm"><i style="background:#4285F4"></i>Teachable Machine</span>
+        <span class="chip sm"><i style="background:#F59E0B"></i>Scratch</span>
+      </div>
+    </div>
+    <div class="callout"><span>◆</span><span><b>The intelligence is free; the lab is not new.</b> Everything runs in a browser — robotics adds only low-cost kits. Free tiers change; the tool map is refreshed each term.</span></div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">The skills</span>
+    <h2 class="title">Two skills employers now test for: prompts and agents.</h2>
+    <p class="lede">The difference between a weak and a powerful AI answer is rarely the tool. It is the instruction — and the system built around it.</p>
+  </div>
+  <div class="content">
+    <div class="cards cols-2" style="gap:clamp(12px,1.5vw,18px)">
+      <div class="skill-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8a2.8 2.8 0 0 0-4-4L4 15z"/><path d="M13 6l5 5"/></svg></div>
+        <h3>Prompt engineering — C.R.A.F.T</h3>
+        <div class="craft">
+          <div class="craft-card"><b>C</b><span>Context</span><p>Background &amp; audience.</p></div>
+          <div class="craft-card"><b>R</b><span>Role</span><p>Who the AI should be.</p></div>
+          <div class="craft-card"><b>A</b><span>Action</span><p>Exactly what to do.</p></div>
+          <div class="craft-card"><b>F</b><span>Format</span><p>Table, quiz, bullets…</p></div>
+          <div class="craft-card"><b>T</b><span>Tone</span><p>Class 9 · friendly.</p></div>
+        </div>
+        <div class="promptbox">
+          <span class="plabel">A real classroom prompt</span>
+          <span class="strong">“You are a Class 9 science teacher. Build a 30-minute photosynthesis lesson with a real-life analogy, a 5-question quiz and an answer key. Format it as a table. Tone: friendly, exam-focused.”</span>
+        </div>
+        <div class="chips">
+          <span class="kpi">Be specific</span>
+          <span class="kpi">Show an example</span>
+          <span class="kpi">Iterate</span>
+          <span class="kpi">Verify facts</span>
+          <span class="kpi">Protect privacy</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon i-lilac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div>
+        <h3>Agent AI — from answers to action</h3>
+        <div class="loop">
+          <div class="loop-step"><b>Goal</b><span>Define the outcome</span></div>
+          <span class="arr">→</span>
+          <div class="loop-step"><b>Plan</b><span>Break into steps</span></div>
+          <span class="arr">→</span>
+          <div class="loop-step"><b>Act</b><span>Use tools</span></div>
+          <span class="arr">→</span>
+          <div class="loop-step"><b>Review</b><span>Check &amp; improve</span></div>
+        </div>
+        <div>
+          <div class="agent-row"><b>Custom GPT “Doubt Solver”</b><span>answers from the school's own notes.</span></div>
+          <div class="agent-row"><b>Gemini Gem “Exam Coach”</b><span>weekly revision + quizzes.</span></div>
+          <div class="agent-row"><b>n8n “Study Planner”</b><span>auto-emails plans and reminders.</span></div>
+        </div>
+        <div class="callout" style="margin-top:auto"><span>◆</span><span><b>Guardrails built in:</b> teacher-approved tools · citations required · no personal data · human-in-the-loop before anything ships.</span></div>
+      </div>
+    </div>
+    <div class="src">Framework aligned with <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener">UNESCO guidance on generative AI in education</a></div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">Skill build</span>
+    <h2 class="title">Concepts before syntax — then real robots.</h2>
+    <p class="lede">Every student ships something in week one, then adds intelligence — and finally, a body.</p>
+  </div>
+  <div class="content">
+    <div class="g2">
+      <div class="stack">
+        <div class="ladder">
+          <div class="rung"><span class="lv">Level 1</span><b>Scratch</b><span>Block coding, logic &amp; games.</span></div>
+          <div class="rung"><span class="lv">Level 2</span><b>Teachable Machine</b><span>Train a real ML model in minutes.</span></div>
+          <div class="rung"><span class="lv">Level 3</span><b>App Inventor / Glide</b><span>A working app — no text code.</span></div>
+          <div class="rung"><span class="lv">Level 4</span><b>micro:bit · Arduino · ESP32</b><span>Sensors, circuits and code.</span></div>
+          <div class="rung"><span class="lv">Level 5</span><b>Capstone</b><span>AI + robot that solves a real school problem.</span></div>
+        </div>
+        <div class="callout"><span>◆</span><span><b>Why low-code first?</b> Confidence compounds. Syntax can wait; curiosity cannot.</span></div>
+      </div>
+      <div class="photo" style="height:min(52vh,420px)">
+        <img src="assets/robotics.jpg" alt="Engineer working with robotics hardware">
+        <span class="float" style="top:14px;right:14px"><i style="background:var(--amber)"></i>Week 1: first build shipped</span>
+        <span class="float" style="bottom:14px;left:14px"><i style="background:var(--teal)"></i>Low-cost kits · big outcomes</span>
+      </div>
+    </div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">The program</span>
+    <h2 class="title">The 12-week AI &amp; Robotics Academy.</h2>
+    <p class="lede">Twice a week, 90 minutes, on campus or hybrid. Three tiers, one pipeline — every tier ends with a public demo.</p>
+  </div>
+  <div class="content">
+    <div class="tiers">
+      <div class="tier">
+        <span class="t-eyebrow">Tier 1 · Explorer</span>
+        <h3>Discover the magic</h3>
+        <span class="t-for">Classes 6–8</span>
+        <ul>
+          <li>AI literacy &amp; responsible use</li>
+          <li>Prompting basics</li>
+          <li>Scratch + Teachable Machine</li>
+          <li>micro:bit first robot</li>
+        </ul>
+        <div class="t-out"><b>Capstone:</b> an AI-powered school helper.<br><b>Outcome:</b> curiosity → capability.</div>
+      </div>
+      <div class="tier hot">
+        <span class="t-eyebrow">Tier 2 · Innovator · Flagship</span>
+        <h3>Build things that work</h3>
+        <span class="t-for">Classes 9–10</span>
+        <ul>
+          <li>Advanced prompt engineering</li>
+          <li>Generative images, video &amp; voice</li>
+          <li>Python foundations</li>
+          <li>App building + robotics</li>
+        </ul>
+        <div class="t-out"><b>Capstone:</b> AI agent + robot for a campus problem.<br><b>Outcome:</b> portfolio + competition entry.</div>
+      </div>
+      <div class="tier">
+        <span class="t-eyebrow">Tier 3 · Architect</span>
+        <h3>Ship like a startup</h3>
+        <span class="t-for">Classes 11–12 &amp; Degree</span>
+        <ul>
+          <li>Agents &amp; automation (n8n)</li>
+          <li>Data storytelling</li>
+          <li>Portfolio &amp; pitch craft</li>
+          <li>Internship-style sprints</li>
+        </ul>
+        <div class="t-out"><b>Capstone:</b> startup-grade AI product demo.<br><b>Outcome:</b> internship-ready profile.</div>
+      </div>
+    </div>
+    <div class="callout blue"><span>◆</span><span><b>Teacher track runs in parallel:</b> 6-hour AI bootcamp + term-long coaching → in-house AI champions, not dependency.</span></div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">The proof</span>
+    <h2 class="title">Portfolios, not just marks.</h2>
+    <p class="lede">Parents don't buy slideware. They buy the moment their child demos something that works.</p>
+  </div>
+  <div class="content">
+    <div class="pgrid">
+      <div class="ptile"><span class="tag">Agent</span><h3>AI Doubt-Solver</h3><p>Answers from the student's own notes, with citations.</p></div>
+      <div class="ptile"><span class="tag">Creative</span><h3>60-second AI ad</h3><p>Script, visuals, voiceover and edit — by a Class 9 team.</p></div>
+      <div class="ptile"><span class="tag">Product</span><h3>Campus chatbot</h3><p>Timings, events and FAQs — deployed on the school site.</p></div>
+      <div class="ptile photo-tile"><img src="assets/robot.jpg" alt="Robot"><span class="plabel">Line-following robot · sensors + logic</span></div>
+      <div class="ptile"><span class="tag">Automation</span><h3>AI study planner</h3><p>Automates a week of revision and sends reminders.</p></div>
+      <div class="ptile photo-tile"><img src="assets/build.jpg" alt="Laptop workspace"><span class="plabel">Explainer video · student avatar teaches</span></div>
+    </div>
+    <div class="callout"><span>◆</span><span><b>Every student leaves with:</b> a demo video · a project file · a certificate — artefacts parents can see and share.</span></div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">The rollout</span>
+    <h2 class="title">Start small. Prove it. Scale in 90 days.</h2>
+    <p class="lede">A proven operating plan — light on the school's time, heavy on visible outcomes.</p>
+  </div>
+  <div class="content">
+    <div class="roll-grid">
+      <div class="stack">
+        <div class="road">
+          <div class="stop"><span class="wk">Week 0</span><h3>Sign-off &amp; tool audit</h3><p>Cohort selection, device and internet check, curriculum mapping.</p></div>
+          <div class="stop"><span class="wk">Weeks 1–2</span><h3>Teacher bootcamp + student baseline</h3><p>6-hour bootcamp; every learner's starting point captured.</p></div>
+          <div class="stop"><span class="wk">Weeks 3–10</span><h3>Cohort sprint</h3><p>Two sessions a week; weekly demos; portfolio builds.</p></div>
+          <div class="stop"><span class="wk">Weeks 11–12</span><h3>Showcase Day + impact review</h3><p>Live demos to parents and press; KPIs and the scale plan.</p></div>
+        </div>
+        <div class="kpis">
+          <span class="kpi"><b>≥85%</b> attendance</span>
+          <span class="kpi"><b>1</b> project / student</span>
+          <span class="kpi"><b>1</b> public showcase</span>
+          <span class="kpi"><b>0</b> new licences</span>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="eng"><span class="e-dur">45 min</span><span class="e-name">Free keynote</span><span class="e-best">The first conversation — a demo that sells itself.</span></div>
+        <div class="eng"><span class="e-dur">1 day</span><span class="e-name">AI bootcamp</span><span class="e-best">Quick win — science week or innovation day.</span></div>
+        <div class="eng" style="border-color:#C7D3FF;background:linear-gradient(180deg,#F6F8FF,#fff)"><span class="e-dur">12 weeks</span><span class="e-name">Term program</span><span class="e-best">Flagship implementation with Showcase Day.</span></div>
+        <div class="eng"><span class="e-dur">Year-long</span><span class="e-name">Annual academy</span><span class="e-best">Category leadership + teacher upskilling.</span></div>
+        <div class="callout" style="margin-top:2px"><span>◆</span><span><b>Your time:</b> ~2 hours/week of coordination. <b>Ours:</b> everything else — curriculum, delivery, assessment, showcase.</span></div>
+      </div>
+    </div>
+    <div class="src">No long contracts. Start with the free keynote; scale only after you see the outcome.</div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="s-head">
+    <span class="eyebrow">The trainer</span>
+    <h2 class="title">Why me.</h2>
+    <p class="lede">A Robotics &amp; AI engineer who has just walked the path your students are about to take — with the academic record, recognition and industry experience to show what's possible.</p>
+  </div>
+  <div class="content">
+    <div class="g2">
+      <div class="stack">
+        <div class="cred-row">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg></div>
+          <div>
+            <h3>Academic excellence</h3>
+            <p>BE in Robotics &amp; AI with a 9.11 CGPA and 10th rank across VTU — proof of depth, not just exposure.</p>
+            <div class="credit-chips"><span class="badge">CGPA 9.11</span><span class="badge">VTU Rank 10</span></div>
+          </div>
+        </div>
+        <div class="cred-row">
+          <div class="icon i-peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+          <div>
+            <h3>Recognised innovation</h3>
+            <p>Seed-funded by the Institution of Engineers (India) — the grant awarded in the presence of Karnataka's Hon'ble Chief Minister, D.K. Shivakumar.</p>
+            <div class="credit-chips"><span class="badge amber">IEI Seed Funded</span><span class="badge">Awarded by CM D.K. Shivakumar</span></div>
+          </div>
+        </div>
+        <div class="cred-row">
+          <div class="icon i-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div>
+          <div>
+            <h3>Industry practice</h3>
+            <p>AI Engineer &amp; Assistant Operations Automation Developer at Learners Byte — shipping automations, not just theory.</p>
+            <div class="credit-chips"><span class="badge mint">AI Engineer</span><span class="badge mint">Operations Automation</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="photo" style="height:min(38vh,320px)">
+          <img class="top" src="assets/portrait.jpg" alt="Portrait of Vishnu">
+          <span class="float" style="top:12px;right:12px"><i></i>CGPA 9.11</span>
+          <span class="float" style="top:50px;right:12px"><i style="background:var(--amber)"></i>VTU Rank 10</span>
+          <span class="float" style="bottom:12px;left:12px"><i style="background:var(--plum)"></i>IEI Seed-Funded</span>
+        </div>
+        <div class="quote-card">
+          <p>I teach students to direct AI — not just use it.</p>
+          <span>— Vishnu</span>
+        </div>
+        <div class="src">Replace this stock portrait with your own photo.</div>
+      </div>
+    </div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide dark">
+  <div class="s-head">
+    <span class="eyebrow">Next step</span>
+    <h2 class="title">Let's make your campus the first <em>AI-ready campus</em> in Bengaluru.</h2>
+    <p class="lede">Three simple moves. No long contracts. No new labs. Just outcomes you can show in 90 days.</p>
+  </div>
+  <div class="content">
+    <div class="cta-grid">
+      <div class="cta-steps">
+        <div class="cta-step"><span class="n">1</span><div><b>Book the free 45-minute student keynote</b><span>A no-obligation demo that sells itself — to students and leadership alike.</span></div></div>
+        <div class="cta-step"><span class="n">2</span><div><b>Choose one pilot cohort</b><span>30 students · 12 weeks · one tier. Measure attendance, projects and confidence.</span></div></div>
+        <div class="cta-step"><span class="n">3</span><div><b>Celebrate Showcase Day</b><span>Parents, press and proof — live demos of student-built AI and robots.</span></div></div>
+        <p class="closing">The future isn't coming to your students.<br><span>Your students are going to build it.</span></p>
+      </div>
+      <div class="contact-card">
+        <span class="c-eyebrow">Let's talk this week</span>
+        <h3>Vishnu</h3>
+        <p class="role">AI Engineer &amp; Lead Instructor · AI &amp; Robotics Academy</p>
+        <div class="contact-lines">
+          <span><b>Phone:</b> +91 00000 00000</span>
+          <span><b>Email:</b> vishnu@youracademy.in</span>
+          <span><b>Web:</b> www.youracademy.in</span>
+          <span><b>Location:</b> Bengaluru, Karnataka</span>
+        </div>
+        <div class="contact-foot">
+          <div class="qr"></div>
+          <p><b style="color:var(--ink)">Scan for the resource pack</b><br>Slide deck · curriculum map · sample projects</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="s-foot"><span>Vishnu — AI &amp; Robotics Academy · December 15, 2026</span><span class="pg"></span></footer>
+</section>
+
+</main>
+
+<nav class="nav">
+  <div class="brand">
+    <span class="m">V</span>
+    Vishnu · AI &amp; Robotics
+  </div>
+  <div class="controls">
+    <span class="count" id="counter">1 / 15</span>
+    <button class="nbtn" id="prev" aria-label="Previous slide">‹</button>
+    <button class="nbtn" id="next" aria-label="Next slide">›</button>
+    <button class="nbtn" id="full" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button>
+  </div>
+</nav>
+<div class="hint" id="hint">Use ← → to navigate · F for fullscreen</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var current = 0;
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var hint = document.getElementById('hint');
+
+  function render() {
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === current); });
+    document.body.classList.toggle('on-dark', slides[current].classList.contains('dark'));
+    counter.textContent = (current + 1) + ' / ' + total;
+    progress.style.width = (((current + 1) / total) * 100) + '%';
+    try { history.replaceState(null, '', '#' + (current + 1)); } catch (err) {}
+  }
+
+  function go(n) {
+    current = Math.max(0, Math.min(total - 1, n));
+    render();
+  }
+
+  document.getElementById('next').addEventListener('click', function () { go(current + 1); });
+  document.getElementById('prev').addEventListener('click', function () { go(current - 1); });
+  document.getElementById('full').addEventListener('click', toggleFull);
+
+  function toggleFull() {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown') { e.preventDefault(); go(current + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(current - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+    else if (k === 'f' || k === 'F') { toggleFull(); }
+  });
+
+  var touchX = null;
+  document.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) go(current + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  var fromHash = parseInt((location.hash || '').replace('#', ''), 10);
+  if (!isNaN(fromHash)) current = Math.max(0, Math.min(total - 1, fromHash - 1));
+
+  render();
+
+  setTimeout(function () { hint.classList.add('hide'); }, 4200);
+  document.addEventListener('mousemove', function () { hint.classList.add('hide'); }, { once: true });
+})();
+</script>
+</body>
+</html>
